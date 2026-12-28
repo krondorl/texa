@@ -18,7 +18,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("At least 3 scenes are required.".into());
     }
 
+    let scene = scenes
+        .iter()
+        .find(|scene| scene.control == "begin")
+        .ok_or("Scene not found")?;
+
+    println!();
+    println!("***");
+    println!();
+
     loop {
+        println!("Scene: {}", scene.scene);
+        println!();
+        println!("{}", scene.description);
+
+        for option in scene.options.clone().into_iter() {
+            print!("{}, ", option.option);
+        }
+
+        println!();
+
+        let option_count = scene.options.len();
+
+        if option_count >= 1 {
+            print!("Choose action: ");
+            println!("0-{}", option_count - 1);
+        }
+
+        println!();
         print!("\n> ");
         io::stdout().flush().unwrap();
 
@@ -28,14 +55,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .read_line(&mut command)
             .expect("Failed to read line");
 
-        match command.trim() {
-            "look" => println!("You see an abandoned tower."),
-            "north" => println!("You approach the tower."),
-            "quit" => break,
-            "q" => break,
-            "exit" => break,
-            "x" => break,
-            _ => println!("Unknown command."),
+        let command = command.trim();
+
+        match command.parse::<u8>() {
+            Ok(number) => match number {
+                0 => println!("Zeroeth option selected"),
+                1 => println!("First option selected"),
+                2 => println!("Second option selected"),
+                3 => println!("Third option selected"),
+                _ => println!("Unknown option: {number}"),
+            },
+            Err(_) => match command {
+                "quit" => break,
+                "q" => break,
+                "exit" => break,
+                "x" => break,
+                "help" => {
+                    println!("Available options: 0, 1, 2, ...");
+                    println!("Available commands: quit, q, exit, x, help");
+                }
+                _ => println!("Unknown command."),
+            },
         }
     }
 
