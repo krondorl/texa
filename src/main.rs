@@ -32,8 +32,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!();
         println!("{}", scene.description);
 
-        for option in scene.options.clone().into_iter() {
-            print!("{}, ", option.option);
+        for (option_index, option) in scene.options.clone().into_iter().enumerate() {
+            print!("{} {}, ", option.option, option_index);
         }
 
         println!();
@@ -41,7 +41,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let option_count = scene.options.len();
 
         if option_count >= 1 {
-            print!("Choose action: ");
+            print!("Choose option: ");
             println!("0-{}", option_count - 1);
         }
 
@@ -73,8 +73,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "help" => {
                     println!("Available options: 0, 1, 2, ...");
                     println!("Available commands: quit, q, exit, x, help");
+                    println!();
                 }
-                _ => println!("Unknown command."),
+                _ => {
+                    println!("Unknown command.");
+                    println!();
+                }
             },
         }
     }
