@@ -1,0 +1,130 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '**'
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: texa
+  CARGO_TARGET_DIR: target
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-musl
+
+          - os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-musl
+
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+
+          - os: macos-15
+            target: aarch64-apple-darwin
+
+    env:
+      TARGET: ${{ matrix.target }}
+      MACOSX_DEPLOYMENT_TARGET: '12.0'
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER: musl-gcc
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: musl-gcc
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Rust stable and target
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add --toolchain stable "$TARGET"
+
+      - name: Install Linux musl tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools zip
+
+      - name: Build release
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            export RUSTFLAGS="-C target-feature=+crt-static"
+          fi
+          cargo +stable build --release --locked --target "$TARGET" --bin "$APP_NAME"
+
+      - name: Package Linux and macOS
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          test -f data.json
+          test -f "target/${TARGET}/release/${APP_NAME}"
+          mkdir -p dist
+          zip -j "dist/${APP_NAME}-${TARGET}.zip" \
+            "target/${TARGET}/release/${APP_NAME}" data.json
+          unzip -t "dist/${APP_NAME}-${TARGET}.zip"
+
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $binary = "target/$env:TARGET/release/$env:APP_NAME.exe"
+          $archive = "dist/$env:APP_NAME-$env:TARGET.zip"
+          Compress-Archive -LiteralPath @($binary, "data.json") -DestinationPath $archive
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.target }}
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          shopt -s nullglob
+          packages=(dist/*.zip)
+          if [[ ${#packages[@]} -ne 6 ]]; then
+            echo "Expected 6 ZIP packages, got ${#packages[@]}"
+            exit 1
+          fi
+          gh release create "$TAG" "${packages[@]}" \
+            --verify-tag --title "$TAG" --generate-notes
