@@ -1,0 +1,41 @@
+[
+    {
+        "id": "thmnth-fea1",
+        "control": "begin",
+        "scene": "At home in the house",
+        "description": "You are at home and you just woke up from a utopic dream.",
+        "options": [
+            {
+                "option": "Look around",
+                "optionDesc": "You can see the neighbour through the windows"
+            },
+            {
+                "option": "Go out the room",
+                "optionDesc": "The house is nice, you can see a stairs going down",
+                "goto": "thhdwnth-ae1"
+            }
+        ]
+    },
+    {
+        "id": "thhdwnth-ae1",
+        "control": "middle",
+        "scene": "The hall down the stairs",
+        "description": "You are at the hall down the stairs. There is a door to go out the house.",
+        "options": [
+            {
+                "option": "Look around",
+                "optionDesc": "The door is red"
+            },
+            {
+                "option": "Go out the house",
+                "goto": "gtthhs-bbac"
+            }
+        ]
+    },
+    {
+        "id": "gtthhs-bbac",
+        "control": "end",
+        "scene": "The end",
+        "description": "Congratulations! You got out of the house. End of story."
+    }
+]
