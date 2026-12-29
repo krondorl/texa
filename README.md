@@ -9,6 +9,7 @@ Text adventure game engine.
 - Modular architecture
 - Game loop
 - CLI mode
+- Internationalization (translations for English and Hungarian)
 
 ## How to Use the Source Code
 
