@@ -1,0 +1,7 @@
+_version: 1
+intro_description: "szöveges kalandjáték motor"
+available_options: "Lehetséges választások"
+available_commands: "Lehetséges parancsok"
+unknown_command: "Ismeretlen parancs"
+reading_game_data: "Játék adatok beolvasása"
+done: "kész"

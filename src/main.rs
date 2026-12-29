@@ -4,16 +4,21 @@ use crate::{
     model::Scene,
     utility::{print_description, print_help, print_intro, print_separator, print_unknown_command},
 };
+use rust_i18n::t;
 use std::io::{self, Write};
 
 mod model;
 mod utility;
 
+rust_i18n::i18n!("locales", fallback = "en");
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    rust_i18n::set_locale("hu");
+
     print_intro();
-    print!("Reading game data... ");
+    print!("{}... ", t!("reading_game_data"));
     let json = std::fs::read_to_string("data.json")?;
-    println!("done");
+    println!("{}", t!("done"));
 
     let scenes: Vec<Scene> = serde_json::from_str(&json)?;
 
@@ -98,11 +103,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 _ => println!("Unknown option: {number}"),
             },
             Err(_) => match command {
-                "quit" => break,
-                "q" => break,
-                "exit" => break,
-                "x" => break,
-                "help" => {
+                "quit" | "q" | "exit" | "x" => break,
+                "kilep" | "k" => break,
+                "help" | "segitseg" => {
                     print_help();
                 }
                 _ => print_unknown_command(),

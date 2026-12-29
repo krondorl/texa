@@ -1,7 +1,9 @@
 // Copyright 2026-present Adam Burucs. MIT license.
 
+use rust_i18n::t;
+
 pub fn print_intro() {
-    println!("texa - text adventure game engine");
+    println!("texa - {}", t!("intro_description"));
     println!();
 }
 
@@ -13,13 +15,16 @@ pub fn print_separator() {
 
 pub fn print_help() {
     println!();
-    println!("Available options: 0, 1, 2, ...");
-    println!("Available commands: quit, q, exit, x, help");
+    println!("{}: 0, 1, 2, ...", t!("available_options"));
+    println!(
+        "{}: kilep, k, segitseg, squit, q, exit, x, help",
+        t!("available_commands")
+    );
     println!();
 }
 
 pub fn print_unknown_command() {
-    println!("Unknown command.");
+    println!("{}.", t!("unknown_command"));
     println!();
 }
 

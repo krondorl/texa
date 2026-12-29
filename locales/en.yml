@@ -1,0 +1,7 @@
+_version: 1
+intro_description: "text adventure game engine"
+available_options: "Available options"
+available_commands: "Available commands"
+unknown_command: "Unknown command"
+reading_game_data: "Reading game data"
+done: "done"
