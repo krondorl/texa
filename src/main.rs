@@ -34,7 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("{}", scene.description);
 
         for (option_index, option) in scene.options.clone().into_iter().enumerate() {
-            print!("{} {}, ", option.option, option_index);
+            print!("{} {}, ", option.option, option_index + 1);
         }
 
         println!();
@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         if option_count >= 1 {
             print!("Choose option: ");
-            println!("0-{}", option_count - 1);
+            println!("1-{}", option_count);
         }
 
         println!();
@@ -60,10 +60,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         match command.parse::<u8>() {
             Ok(number) => match number {
-                0 => println!("Zeroeth option selected"),
-                1 => println!("First option selected"),
-                2 => println!("Second option selected"),
-                3 => println!("Third option selected"),
+                1..=8 => {
+                    let description = number
+                        .checked_sub(1)
+                        .and_then(|index| scene.options.get(index as usize))
+                        .and_then(|option| option.option_desc.as_deref())
+                        .unwrap_or("No description available");
+
+                    println!();
+                    println!(":: {description}");
+                    println!();
+                }
                 _ => println!("Unknown option: {number}"),
             },
             Err(_) => match command {
