@@ -73,12 +73,14 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          test -f data.json
+          test -d data
+          test -f config.json
           test -f "target/${TARGET}/release/${APP_NAME}"
           mkdir -p dist
-          zip -j "dist/${APP_NAME}-${TARGET}.zip" \
-            "target/${TARGET}/release/${APP_NAME}" data.json
-          unzip -t "dist/${APP_NAME}-${TARGET}.zip"
+          archive="dist/${APP_NAME}-${TARGET}.zip"
+          zip -r "$archive" config.json data
+          zip -j "$archive" "target/${TARGET}/release/${APP_NAME}"
+          unzip -t "$archive"
 
       - name: Package Windows
         if: runner.os == 'Windows'
@@ -87,7 +89,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $binary = "target/$env:TARGET/release/$env:APP_NAME.exe"
           $archive = "dist/$env:APP_NAME-$env:TARGET.zip"
-          Compress-Archive -LiteralPath @($binary, "data.json") -DestinationPath $archive
+          Compress-Archive -LiteralPath @($binary, "config.json", "data") -DestinationPath $archive
 
       - name: Upload package
         uses: actions/upload-artifact@v7
