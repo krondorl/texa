@@ -31,15 +31,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut goto_id: String = "begin".to_string();
 
     loop {
+        println!();
         if !goto_id.is_empty() {
             println!("Scene: {}", scene.scene);
             println!();
             println!("{}", scene.description);
         }
 
-        print!("Options: ");
-        for (option_index, option) in scene.options.clone().into_iter().enumerate() {
-            print!("{} {}, ", option.option, option_index + 1);
+        if scene.control == "begin" || scene.control == "middle" {
+            print!("Options: ");
+            for (option_index, option) in scene.options.clone().into_iter().enumerate() {
+                print!("{} {}, ", option.option, option_index + 1);
+            }
         }
 
         println!();
@@ -78,7 +81,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .and_then(|option| option.goto.as_deref())
                         .unwrap_or("");
 
-                    print_description(description);
+                    if description != "No description available" {
+                        print_description(description);
+                    }
 
                     if !goto_id_raw.is_empty() {
                         goto_id = goto_id_raw.to_string();
