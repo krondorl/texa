@@ -1,3 +1,5 @@
+// Copyright 2026-present Adam Burucs. MIT license.
+
 pub fn print_intro() {
     println!("texa - text adventure game engine");
     println!();
