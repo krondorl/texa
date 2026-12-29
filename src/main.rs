@@ -1,23 +1,27 @@
 // Copyright 2026-present Adam Burucs. MIT license.
 
 use crate::{
+    config::load_config,
     model::Scene,
     utility::{print_description, print_help, print_intro, print_separator, print_unknown_command},
 };
 use rust_i18n::t;
 use std::io::{self, Write};
 
+mod config;
 mod model;
 mod utility;
 
 rust_i18n::i18n!("locales", fallback = "en");
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    rust_i18n::set_locale("hu");
+    let config = load_config("config.json")?;
+
+    rust_i18n::set_locale(&config.language);
 
     print_intro();
     print!("{}... ", t!("reading_game_data"));
-    let json = std::fs::read_to_string("data.json")?;
+    let json = std::fs::read_to_string(format!("data/{}", config.data))?;
     println!("{}", t!("done"));
 
     let scenes: Vec<Scene> = serde_json::from_str(&json)?;
@@ -111,8 +115,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             },
         }
     }
-
-    // println!("{:#?}", scenes);
 
     println!();
     Ok(())
