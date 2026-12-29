@@ -1,13 +1,16 @@
 // Copyright 2026-present Adam Burucs. MIT license.
 
-use crate::model::Scene;
+use crate::{
+    model::Scene,
+    utility::{print_help, print_intro, print_separator, print_unknown_command},
+};
 use std::io::{self, Write};
 
 mod model;
+mod utility;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("texa - text adventure game engine");
-    println!();
+    print_intro();
     print!("Reading game data... ");
     let json = std::fs::read_to_string("data.json")?;
     println!("done");
@@ -23,9 +26,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .find(|scene| scene.control == "begin")
         .ok_or("Scene not found")?;
 
-    println!();
-    println!("***");
-    println!();
+    print_separator();
 
     loop {
         println!("Scene: {}", scene.scene);
@@ -71,14 +72,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "exit" => break,
                 "x" => break,
                 "help" => {
-                    println!("Available options: 0, 1, 2, ...");
-                    println!("Available commands: quit, q, exit, x, help");
-                    println!();
+                    print_help();
                 }
-                _ => {
-                    println!("Unknown command.");
-                    println!();
-                }
+                _ => print_unknown_command(),
             },
         }
     }
