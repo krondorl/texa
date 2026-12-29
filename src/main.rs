@@ -38,13 +38,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     loop {
         println!();
         if !goto_id.is_empty() {
-            println!("Scene: {}", scene.scene);
+            println!("{}: {}", t!("scene"), scene.scene);
             println!();
             println!("{}", scene.description);
         }
 
         if scene.control == "begin" || scene.control == "middle" {
-            print!("Options: ");
+            print!("{}: ", t!("options"));
             for (option_index, option) in scene.options.clone().into_iter().enumerate() {
                 print!("{} {}, ", option.option, option_index + 1);
             }
@@ -55,7 +55,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let option_count = scene.options.len();
 
         if option_count >= 1 {
-            print!("Choose option: ");
+            print!("{}: ", t!("choose_an_option"));
             println!("1-{}", option_count);
         }
 
