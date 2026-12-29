@@ -12,6 +12,7 @@ pub fn print_separator() {
 }
 
 pub fn print_help() {
+    println!();
     println!("Available options: 0, 1, 2, ...");
     println!("Available commands: quit, q, exit, x, help");
     println!();
