@@ -6,10 +6,29 @@ Text adventure game engine.
 
 - Rust 2024 edition
 - JSON data format
-- Modular architecture
+- Modular game data architecture
 - Game loop
 - CLI mode
 - Internationalization (translations for English and Hungarian)
+- Configuration file
+
+## Data
+
+Data files are in the `data` folder.
+
+## Locales
+
+Translation files are in the `locales` folder.
+
+Note that locales are using YAML file format instead of JSON.
+
+## Configuration
+
+Use the `config.json` file to set up the game engine.
+
+Language values can be `en` (English) or `hu` (Hungarian).
+
+Data files can be `data.en.json` or `data.hu.json`.
 
 ## How to Use the Source Code
 
