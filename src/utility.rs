@@ -21,3 +21,9 @@ pub fn print_unknown_command() {
     println!("Unknown command.");
     println!();
 }
+
+pub fn print_description(description: &str) {
+    println!();
+    println!(":: {description}");
+    println!();
+}

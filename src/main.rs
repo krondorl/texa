@@ -2,7 +2,7 @@
 
 use crate::{
     model::Scene,
-    utility::{print_help, print_intro, print_separator, print_unknown_command},
+    utility::{print_description, print_help, print_intro, print_separator, print_unknown_command},
 };
 use std::io::{self, Write};
 
@@ -33,6 +33,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!();
         println!("{}", scene.description);
 
+        print!("Options: ");
         for (option_index, option) in scene.options.clone().into_iter().enumerate() {
             print!("{} {}, ", option.option, option_index + 1);
         }
@@ -67,9 +68,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .and_then(|option| option.option_desc.as_deref())
                         .unwrap_or("No description available");
 
-                    println!();
-                    println!(":: {description}");
-                    println!();
+                    print_description(description);
                 }
                 _ => println!("Unknown option: {number}"),
             },
