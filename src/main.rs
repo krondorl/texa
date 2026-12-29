@@ -27,13 +27,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let scenes: Vec<Scene> = serde_json::from_str(&json)?;
 
     if scenes.len() < 3 {
-        return Err("At least 3 scenes are required.".into());
+        return Err(t!("error_three_scenes").into());
     }
 
     let mut scene = scenes
         .iter()
         .find(|scene| scene.control == "begin")
-        .ok_or("Scene not found")?;
+        .ok_or(t!("error_scene_not_found"))?;
 
     print_separator();
 
@@ -98,12 +98,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         scene = scenes
                             .iter()
                             .find(|scene| scene.id == goto_id)
-                            .ok_or("Scene not found")?;
+                            .ok_or(t!("error_scene_not_found"))?;
                     } else {
                         goto_id = "".to_string();
                     }
                 }
-                _ => println!("Unknown option: {number}"),
+                _ => println!("{}: {}", t!("unknown_option"), number),
             },
             Err(_) => match command {
                 "quit" | "q" | "exit" | "x" => break,
