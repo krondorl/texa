@@ -9,6 +9,7 @@ repository = "https://github.com/krondorl/texa.git"
 keywords = ["text adventure", "game engine", "cli", "json", "modular"]
 
 [dependencies]
+rust-i18n = "4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
