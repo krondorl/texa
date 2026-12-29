@@ -67,7 +67,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         io::stdin()
             .read_line(&mut command)
-            .expect("Failed to read line");
+            .expect(&t!("failed_read_line"));
 
         let command = command.trim();
 
@@ -77,8 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let description = number
                         .checked_sub(1)
                         .and_then(|index| scene.options.get(index as usize))
-                        .and_then(|option| option.option_desc.as_deref())
-                        .unwrap_or("No description available");
+                        .and_then(|option| option.option_desc.as_deref());
 
                     let goto_id_raw = number
                         .checked_sub(1)
@@ -86,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .and_then(|option| option.goto.as_deref())
                         .unwrap_or("");
 
-                    if description != "No description available" {
+                    if let Some(description) = description {
                         print_description(description);
                     }
 

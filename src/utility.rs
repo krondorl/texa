@@ -17,7 +17,7 @@ pub fn print_help() {
     println!();
     println!("{}: 0, 1, 2, ...", t!("available_options"));
     println!(
-        "{}: kilep, k, segitseg, squit, q, exit, x, help",
+        "{}: kilep, k, segitseg, quit, q, exit, x, help",
         t!("available_commands")
     );
     println!();
