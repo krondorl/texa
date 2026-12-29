@@ -21,17 +21,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("At least 3 scenes are required.".into());
     }
 
-    let scene = scenes
+    let mut scene = scenes
         .iter()
         .find(|scene| scene.control == "begin")
         .ok_or("Scene not found")?;
 
     print_separator();
 
+    let mut goto_id: String = "begin".to_string();
+
     loop {
-        println!("Scene: {}", scene.scene);
-        println!();
-        println!("{}", scene.description);
+        if !goto_id.is_empty() {
+            println!("Scene: {}", scene.scene);
+            println!();
+            println!("{}", scene.description);
+        }
 
         print!("Options: ");
         for (option_index, option) in scene.options.clone().into_iter().enumerate() {
@@ -68,7 +72,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .and_then(|option| option.option_desc.as_deref())
                         .unwrap_or("No description available");
 
+                    let goto_id_raw = number
+                        .checked_sub(1)
+                        .and_then(|index| scene.options.get(index as usize))
+                        .and_then(|option| option.goto.as_deref())
+                        .unwrap_or("");
+
                     print_description(description);
+
+                    if !goto_id_raw.is_empty() {
+                        goto_id = goto_id_raw.to_string();
+                        scene = scenes
+                            .iter()
+                            .find(|scene| scene.id == goto_id)
+                            .ok_or("Scene not found")?;
+                    } else {
+                        goto_id = "".to_string();
+                    }
                 }
                 _ => println!("Unknown option: {number}"),
             },
