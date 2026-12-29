@@ -1,0 +1,41 @@
+[
+    {
+        "id": "thmnth-fea1",
+        "control": "begin",
+        "scene": "Otthon a házban",
+        "description": "Otthon vagy és éppen most keltél fel egy utópisztikus álomból.",
+        "options": [
+            {
+                "option": "Körbe nézek",
+                "optionDesc": "Az ablakon keresztül látod a szomszédodat"
+            },
+            {
+                "option": "Kimegyek a szobából",
+                "optionDesc": "Kellemes az otthon hangulata, látsz egy lépcsősort, ami lefelé vezet.",
+                "goto": "thhdwnth-ae1"
+            }
+        ]
+    },
+    {
+        "id": "thhdwnth-ae1",
+        "control": "middle",
+        "scene": "Az előszoba a lépcsősor előtt",
+        "description": "A földszinten vagy az előszobában a lépcsősor előtt. Van egy ajtó, ami kifelé vezet a házból.",
+        "options": [
+            {
+                "option": "Körbe nézek",
+                "optionDesc": "Az ajtónak piros szine van."
+            },
+            {
+                "option": "Kimegyek a házból",
+                "goto": "gtthhs-bbac"
+            }
+        ]
+    },
+    {
+        "id": "gtthhs-bbac",
+        "control": "end",
+        "scene": "A vége",
+        "description": "Gratulálunk! Kimentél a házból. A történetnek vége van."
+    }
+]
