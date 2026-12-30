@@ -16,6 +16,8 @@ Text adventure game engine.
 
 Data files are in the `data` folder.
 
+[The data format documentation is inside the docs folder](docs/data-format.md).
+
 ## Locales
 
 Translation files are in the `locales` folder.
