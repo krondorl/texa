@@ -14,6 +14,20 @@ Text adventure game engine.
 - Internationalization (translations for English and Hungarian)
 - Configuration file
 
+## Motivation
+
+For a long time creating a text adventure game was a bucket list idea for me.
+
+I felt great joy that I could do this and implement the game.
+
+## Story
+
+The included story for this engine contains only 3 example scenes.
+
+It is intended for demonstration only.
+
+Based on that structure, you can create your own story.
+
 ## Data
 
 Data files are in the `data` folder.
