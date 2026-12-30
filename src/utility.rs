@@ -10,7 +10,6 @@ pub fn print_intro() {
 pub fn print_separator() {
     println!();
     println!("***");
-    println!();
 }
 
 pub fn print_help() {
@@ -31,5 +30,4 @@ pub fn print_unknown_command() {
 pub fn print_description(description: &str) {
     println!();
     println!(":: {description}");
-    println!();
 }

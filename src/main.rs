@@ -45,6 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}: {}", t!("scene"), scene.scene);
             println!();
             println!("{}", scene.description);
+            println!();
         }
 
         if scene.control == "begin" || scene.control == "middle" {
@@ -63,7 +64,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("1-{}", option_count);
         }
 
-        println!();
         print!("\n> ");
         io::stdout().flush().unwrap();
 
