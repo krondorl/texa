@@ -1,3 +1,5 @@
+<img src="assets/swords.png" width="128" />
+
 # texa
 
 Text adventure game engine.
