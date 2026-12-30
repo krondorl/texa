@@ -49,3 +49,11 @@ Run this command: `cargo build --release`
 ## History
 
 - December 2026: project start.
+
+## License
+
+Please see [the LICENSE file](LICENSE).
+
+## Credits
+
+[Sword icons created by Good Ware - Flaticon](https://www.flaticon.com/free-icons/sword)
