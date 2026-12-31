@@ -14,6 +14,10 @@ Text adventure game engine.
 - Internationalization (translations for English and Hungarian)
 - Configuration file
 
+## Installation
+
+[Read the docs about how to install.](docs/installation.md)
+
 ## Motivation
 
 For a long time creating a text adventure game was a bucket list idea for me.
