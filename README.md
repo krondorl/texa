@@ -14,6 +14,19 @@ Text adventure game engine.
 - Internationalization (translations for English and Hungarian)
 - Configuration file
 
+## System Requirements
+
+- Hardware Architecture: x86 or ARM
+- macOS 15 (minimum)
+- Windows 10 (minimum)
+- Linux:
+  - Ubuntu 22.04 LTS (minimum)
+  - Debian 12 (minimum)
+  - Linux Mint 22.x (minimum)
+  - Fedora 44 (minimum)
+  - Alpine Linux 3.22 (minimum)
+  - Arch Linux (current rolling release)
+
 ## Installation
 
 [Read the docs about how to install.](docs/installation.md)
